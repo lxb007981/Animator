@@ -73,7 +73,7 @@ void BSplineCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 
 	}
 	else {
-		ptvEvaluatedCurvePts.push_back(controlPoints[CtrlSize - 1]);
-		ptvEvaluatedCurvePts.emplace_back(fAniLength, controlPoints[CtrlSize - 1].y);
+		ptvEvaluatedCurvePts.push_back(ptvCtrlPts.back());
+		ptvEvaluatedCurvePts.emplace_back(fAniLength, ptvCtrlPts.back().y);
 	}
 }

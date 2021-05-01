@@ -17,14 +17,21 @@ void CatmullRomCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPt
 		0, 2, 0, 0
 	) / 2.0;
 	std::vector<Point> controlPoints(ptvCtrlPts);
-	controlPoints.insert(controlPoints.begin(), controlPoints.front());
-	controlPoints.insert(controlPoints.begin(), controlPoints.front());
-	controlPoints.push_back(controlPoints.back());
-	controlPoints.push_back(controlPoints.back());
+	if(bWrap){
+		controlPoints.insert(controlPoints.begin(), Point((ptvCtrlPts.end() - 1)->x - fAniLength, (ptvCtrlPts.end() - 1)->y));
+		controlPoints.insert(controlPoints.begin(), Point((ptvCtrlPts.end() - 2)->x - fAniLength, (ptvCtrlPts.end() - 2)->y));
+		controlPoints.emplace_back(ptvCtrlPts.begin()->x + fAniLength, ptvCtrlPts.begin()->y);
+		controlPoints.emplace_back((ptvCtrlPts.begin() + 1)->x + fAniLength, (ptvCtrlPts.begin() + 1)->y);
+	}
+	else {
+		controlPoints.insert(controlPoints.begin(), controlPoints.front());
+		controlPoints.push_back(controlPoints.back());
+		ptvEvaluatedCurvePts.emplace_back(0.0, controlPoints[0].y);
+		ptvEvaluatedCurvePts.push_back(controlPoints[0]);
+
+	}
 	size_t index = 0;
 	size_t CtrlSize = controlPoints.size();
-	ptvEvaluatedCurvePts.emplace_back(0.0, controlPoints[0].y);
-	ptvEvaluatedCurvePts.push_back(controlPoints[0]);
 	Vec4d Px, Py;
 	Point P1, P2, P3, P4;
 	Vec4d T;
@@ -59,5 +66,10 @@ void CatmullRomCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPt
 			}
 		}
 	}
-	ptvEvaluatedCurvePts.emplace_back(fAniLength, controlPoints[CtrlSize - 1].y);
+	if (bWrap) {
+
+	}
+	else {
+		ptvEvaluatedCurvePts.emplace_back(fAniLength, ptvCtrlPts.back().y);
+	}
 }
