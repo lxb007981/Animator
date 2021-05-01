@@ -5,6 +5,7 @@
 
 #include "Curve.h"
 
+
 //using namespace std;
 
 class CurveEvaluator
