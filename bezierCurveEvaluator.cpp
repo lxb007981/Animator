@@ -17,19 +17,40 @@ void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 		1, 0, 0, 0
 	);
 	size_t index = 0;
+	std::vector<Point>controlPoints(ptvCtrlPts);
 	size_t CtrlSize = ptvCtrlPts.size();
-	ptvEvaluatedCurvePts.emplace_back(0.0, ptvCtrlPts[0].y);
-	ptvEvaluatedCurvePts.push_back(ptvCtrlPts[0]);
+	double yStart;
+	double x1, x2, y1, y2;
+	bool threeKControlPoints = false;
+	if (bWrap) {
+		x1 = ptvCtrlPts[0].x; y1 = ptvCtrlPts[0].y;
+		x2 = ptvCtrlPts[1].x; y2 = ptvCtrlPts[1].y;
+		yStart = y2 - (fAniLength - x2) * (y2 - y1) / (fAniLength - x2 + x1);
+		if (CtrlSize % 3) {
+			// not 3k control points
+			ptvEvaluatedCurvePts.emplace_back(0.0, yStart);
+		}
+		else {
+			//3k control points
+			controlPoints.emplace_back(fAniLength + x1, y1);
+			CtrlSize += 1;
+			threeKControlPoints = true;
+		}
+	}
+	else {
+		ptvEvaluatedCurvePts.emplace_back(0.0, ptvCtrlPts[0].y);
+		ptvEvaluatedCurvePts.push_back(ptvCtrlPts[0]);
+	}
 	Vec4d Px, Py;
 	Point P1, P2, P3, P4;
 	Vec4d T;
 	double t;
 	for (; index + 3 < CtrlSize; index += 3)
 	{	
-		P1 = ptvCtrlPts[index];
-		P2 = ptvCtrlPts[index + 1];
-		P3 = ptvCtrlPts[index + 2];
-		P4 = ptvCtrlPts[index + 3];
+		P1 = controlPoints[index];
+		P2 = controlPoints[index + 1];
+		P3 = controlPoints[index + 2];
+		P4 = controlPoints[index + 3];
 		Px = Vec4d(
 			P1.x,
 			P2.x,
@@ -48,13 +69,35 @@ void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 			T = Vec4d(t * t * t, t * t, t, 1);
 			double x = T * Mb * Px;
 			double y = T * Mb * Py;
-			ptvEvaluatedCurvePts.emplace_back(x, y);
+			if (bWrap && threeKControlPoints) {
+				ptvEvaluatedCurvePts.emplace_back(fmod(x, fAniLength), y);
+			}
+			else {
+				ptvEvaluatedCurvePts.emplace_back(x, y);
+			}
 		}
-		ptvEvaluatedCurvePts.push_back(P4);
+		if (P4.x < fAniLength)
+		{
+			ptvEvaluatedCurvePts.push_back(P4);
+		}
 	}
 	for (; index < CtrlSize; ++index)
 	{
-		ptvEvaluatedCurvePts.push_back(ptvCtrlPts[index]);
+		if (controlPoints[index].x < fAniLength)
+		{
+			ptvEvaluatedCurvePts.push_back(controlPoints[index]);
+		}
 	}
-	ptvEvaluatedCurvePts.emplace_back(fAniLength, ptvCtrlPts[CtrlSize - 1].y);
+	if (bWrap) {
+		if (!threeKControlPoints) {
+			// not 3k control points
+			ptvEvaluatedCurvePts.emplace_back(fAniLength, yStart);
+		}
+		else {
+
+		}
+	}
+	else {
+		ptvEvaluatedCurvePts.emplace_back(fAniLength, ptvCtrlPts[CtrlSize - 1].y);
+	}
 }

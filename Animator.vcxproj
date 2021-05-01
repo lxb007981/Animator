@@ -263,6 +263,7 @@
     <ClCompile Include="bSplineCurveEvaluator.cpp" />
     <ClCompile Include="bezierCurveEvaluator.cpp" />
     <ClCompile Include="catmullRomCurveEvaluator.cpp" />
+    <ClCompile Include="C2InterpolatingCurveEvaluator.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="curve.h" />
@@ -270,6 +271,7 @@
     <ClInclude Include="bSplineCurveEvaluator.h" />
     <ClInclude Include="bezierCurveEvaluator.h" />
     <ClInclude Include="catmullRomCurveEvaluator.h" />
+    <ClInclude Include="C2InterpolatingCurveEvaluator.h" />
     <ClInclude Include="linearcurveevaluator.h" />
     <ClInclude Include="camera.h" />
     <ClInclude Include="modelerdraw.h" />

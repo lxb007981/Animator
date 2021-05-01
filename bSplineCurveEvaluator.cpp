@@ -7,13 +7,22 @@ void BSplineCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 	const bool& bWrap) const
 {
 	ptvEvaluatedCurvePts.clear();
-	ptvEvaluatedCurvePts.emplace_back(0, ptvCtrlPts[0].y);
+	double yStart;
+	double x1, x2, y1, y2;
 	std::vector<Point> controlPoints(ptvCtrlPts);
-	controlPoints.insert(controlPoints.begin(), controlPoints.front());
-	controlPoints.insert(controlPoints.begin(), controlPoints.front());
-	controlPoints.push_back(controlPoints.back());
-	controlPoints.push_back(controlPoints.back());
-
+	if (bWrap) {
+		controlPoints.insert(controlPoints.begin(), Point((ptvCtrlPts.end() - 1)->x - fAniLength, (ptvCtrlPts.end() - 1)->y));
+		controlPoints.insert(controlPoints.begin(), Point((ptvCtrlPts.end() - 2)->x - fAniLength, (ptvCtrlPts.end() - 2)->y));
+		controlPoints.emplace_back(ptvCtrlPts.begin()->x + fAniLength, ptvCtrlPts.begin()->y);
+		controlPoints.emplace_back((ptvCtrlPts.begin() + 1)->x + fAniLength, (ptvCtrlPts.begin() + 1)->y);
+	}
+	else {
+		ptvEvaluatedCurvePts.emplace_back(0, ptvCtrlPts[0].y);
+		controlPoints.insert(controlPoints.begin(), controlPoints.front());
+		controlPoints.insert(controlPoints.begin(), controlPoints.front());
+		controlPoints.push_back(controlPoints.back());
+		controlPoints.push_back(controlPoints.back());
+	}
 	const int numSamplePoints = 50;
 	const Mat4d Basis = Mat4d(
 		-1, 3, -3, 1,
@@ -52,9 +61,19 @@ void BSplineCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 			T = Vec4d(t * t * t, t * t, t, 1);
 			double x = T * Basis * Bx;
 			double y = T * Basis * By;
-			ptvEvaluatedCurvePts.emplace_back(x, y);
+			if (bWrap) {
+				ptvEvaluatedCurvePts.emplace_back(fmod(x, fAniLength), y);
+			}
+			else {
+				ptvEvaluatedCurvePts.emplace_back(x, y);
+			}
 		}
 	}
-	ptvEvaluatedCurvePts.push_back(controlPoints[CtrlSize - 1]);
-	ptvEvaluatedCurvePts.emplace_back(fAniLength, controlPoints[CtrlSize - 1].y);
+	if (bWrap) {
+
+	}
+	else {
+		ptvEvaluatedCurvePts.push_back(controlPoints[CtrlSize - 1]);
+		ptvEvaluatedCurvePts.emplace_back(fAniLength, controlPoints[CtrlSize - 1].y);
+	}
 }
