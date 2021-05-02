@@ -850,10 +850,34 @@ void GraphWidget::currCurveWrap(bool bWrap)
 	}
 }
 
+int GraphWidget::currCurveEnableEndDerivative() const
+{
+	if (m_iCurrCurve >= 0) {
+		bool bEnableEndDerivative = m_pcrvvCurves[m_iCurrCurve]->enableEndDerivative();
+		return bEnableEndDerivative ? 1 : 0;
+	}
+
+	return -1;
+}
+
+void GraphWidget::currCurveEnableEndDerivative(bool bEnableEndDerivative)
+{
+	if (m_iCurrCurve >= 0) {
+		m_pcrvvCurves[m_iCurrCurve]->enableEndDerivative(bEnableEndDerivative);
+	}
+}
+
 void GraphWidget::currCurveTension(float fTension)
 {
 	if (m_iCurrCurve >= 0) {
 		m_pcrvvCurves[m_iCurrCurve]->tension(fTension);
+	}
+}
+
+void GraphWidget::currCurveEndDerivative(int iEndDerivative)
+{
+	if (m_iCurrCurve >= 0) {
+		m_pcrvvCurves[m_iCurrCurve]->endDerivative(iEndDerivative);
 	}
 }
 

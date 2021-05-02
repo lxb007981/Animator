@@ -21,6 +21,8 @@ Curve::Curve() :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_bEnableEndDerivative(false),
+	m_iEndDerivative(0),
 	m_fTension(0.5),
 	m_fMaxX(1.0f)
 {
@@ -31,6 +33,8 @@ Curve::Curve(const float fMaxX, const Point& point) :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_bEnableEndDerivative(false),
+	m_iEndDerivative(0),
 	m_fTension(0.5),
 	m_fMaxX(fMaxX)
 {
@@ -41,6 +45,8 @@ Curve::Curve(const float fMaxX, const float fStartYValue) :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_bEnableEndDerivative(false),
+	m_iEndDerivative(0),
 	m_fTension(0.5),
 	m_fMaxX(fMaxX)
 {
@@ -114,6 +120,17 @@ bool Curve::wrap() const
 	return m_bWrap;
 }
 
+void Curve::enableEndDerivative(bool bEnableEndDerivative)
+{
+	m_bEnableEndDerivative = bEnableEndDerivative;
+	m_bDirty = true;
+}
+
+bool Curve::enableEndDerivative() const
+{
+	return m_bEnableEndDerivative;
+}
+
 void Curve::tension(float fTension)
 {
 	m_fTension = fTension;
@@ -123,6 +140,17 @@ void Curve::tension(float fTension)
 float Curve::tension() const
 {
 	return m_fTension;
+}
+
+void Curve::endDerivative(int iEndDerivative)
+{
+	m_iEndDerivative = iEndDerivative;
+	m_bDirty = true;
+}
+
+int Curve::endDerivative() const
+{
+	return m_iEndDerivative;
 }
 
 
@@ -433,7 +461,9 @@ void Curve::reevaluate() const
 				m_ptvEvaluatedCurvePts, 
 				m_fMaxX, 
 				m_bWrap,
-				m_fTension);
+				m_fTension,
+				m_iEndDerivative,
+				m_bEnableEndDerivative);
 
 			std::sort(m_ptvEvaluatedCurvePts.begin(),
 				m_ptvEvaluatedCurvePts.end(),

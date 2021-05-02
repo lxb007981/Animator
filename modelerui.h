@@ -39,6 +39,9 @@ public:
 	void fps(int fps);
 	float tension();
 	void tension(const float iTension);
+	int endDerivative();
+	void endDerivative(const int iEndDerivative);
+
 	bool simulate() const;
 	void simulate(bool bSimulate);
 	void redrawModelerView();
@@ -62,6 +65,7 @@ private:
 	bool m_bAnimating;
 	bool m_bSaveMovie;
 	int m_iFps;
+	int m_iEndDerivative;
 	float m_fTension;
 	float m_fPlayStartTime,  m_fPlayEndTime;
 	std::string m_strMovieFileName;
@@ -99,6 +103,8 @@ private:
 	static void cb_fps(Fl_Slider*, void*);
 	inline void cb_tension_i(Fl_Slider*, void*);
 	static void cb_tension(Fl_Slider*, void*);
+	inline void cb_endDerivative_i(Fl_Slider*, void*);
+	static void cb_endDerivative(Fl_Slider*, void*);
 	inline void cb_m_modelerWindow_i(Fl_Window*, void*);
 	static void cb_m_modelerWindow(Fl_Window*, void*);
 	static void cb_sliders(Fl_Widget* o, void* v);
@@ -114,6 +120,8 @@ private:
 	static void cb_curveType(Fl_Choice*, void*);
 	inline void cb_wrap_i(Fl_Light_Button*, void*);
 	static void cb_wrap(Fl_Light_Button*, void*);
+	inline void cb_enableEndDerivative_i(Fl_Light_Button*, void*);
+	static void cb_enableEndDerivative(Fl_Light_Button*, void*);
 	inline void cb_indicatorWnd_i(IndicatorWindow*, void*);
 	static void cb_indicatorWnd(IndicatorWindow*, void*);
 	inline void cb_setCamKeyFrame_i(Fl_Button*, void*);

@@ -131,7 +131,7 @@ ModelerUIWindows::ModelerUIWindows() {
           }
           o->end();
         }
-        { Fl_Value_Slider* o = m_psldrTension = new Fl_Value_Slider(220, 510, 100, 20, "Tension");
+        { Fl_Value_Slider* o = m_psldrTension = new Fl_Value_Slider(210, 510, 100, 20, "Tension");
             o->type(5);
             o->labelsize(12);
             o->minimum(0.1);
@@ -141,6 +141,21 @@ ModelerUIWindows::ModelerUIWindows() {
             o->user_data((void*)(this));
             o->align(FL_ALIGN_LEFT);
         Fl_Group::current()->resizable(o);
+        }
+        { Fl_Value_Slider* o = m_psldrEndDerivative= new Fl_Value_Slider(395, 510, 100, 20, "End derivative");
+        o->type(5);
+        o->labelsize(12);
+        o->minimum(-60);
+        o->maximum(60);
+        o->step(1);
+        o->value(0);
+        o->user_data((void*)(this));
+        o->align(FL_ALIGN_LEFT);
+        Fl_Group::current()->resizable(o);
+        }
+        { Fl_Light_Button* o = m_pbtEndDerivative = new Fl_Light_Button(510, 510, 70, 20, "End Deri");
+        o->labelsize(12);
+        o->user_data((void*)(this));
         }
         o->end();
       }

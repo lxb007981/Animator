@@ -14,7 +14,10 @@ public:
 		std::vector<Point>& ptvEvaluatedCurvePts, 
 		const float& fAniLength, 
 		const bool& bWrap,
-		const float& tension) const;
+		const float& tension,
+		const int& endDerivative,
+		const bool& enableEndDerivative
+	) const;
 };
 
 #endif

@@ -53,7 +53,8 @@ public:
   GraphWidget *m_pwndGraphWidget;
   Fl_Choice *m_pchoCurveType;
   static Fl_Menu_Item menu_m_pchoCurveType[];
-  Fl_Light_Button *m_pbtWrap;
+  Fl_Light_Button* m_pbtWrap;
+  Fl_Light_Button* m_pbtEndDerivative;
   Fl_Button *m_pbtZoomAll;
   Fl_Button *m_pbtStepBack;
   Fl_Button *m_pbtPlay;
@@ -62,6 +63,7 @@ public:
   Fl_Light_Button *m_pbtSimulate;
   Fl_Value_Slider *m_psldrFPS;
   Fl_Value_Slider* m_psldrTension;
+  Fl_Value_Slider* m_psldrEndDerivative;
   IndicatorWindow *m_pwndIndicatorWnd;
   Fl_Slider *m_psldrTimeSlider;
   Fl_Slider *m_psldrPlayStart;

@@ -46,8 +46,12 @@ public:
 
 	void wrap(bool bWrap);
 	bool wrap() const;
+	void enableEndDerivative(bool bEnableEndDerivative);
+	bool enableEndDerivative() const;
 	void tension(float fTension);
 	float tension() const;
+	void endDerivative(int iEndDerivative);
+	int endDerivative() const;
 	void drawEvaluatedCurveSegments(void) const;
 	void drawControlPoints(void) const;
 	void drawControlPoint(int iCtrlPt) const;
@@ -71,7 +75,9 @@ protected:
 
 	float m_fMaxX;
 	float m_fTension;
+	int m_iEndDerivative;
 	bool m_bWrap;
+	bool m_bEnableEndDerivative;
 	static float s_fCtrlPtXEpsilon;
 };
 

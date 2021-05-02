@@ -16,7 +16,10 @@ public:
 							   std::vector<Point>& evaluated_curve_points, 
 							   const float& animation_length, 
 							   const bool& wrap_control_points,
-								const float& tension) const = 0;
+							   const float& tension,
+							   const int& endDerivative,
+								const bool& enableEndDerivative
+	) const = 0;
 	static float s_fFlatnessEpsilon;
 	static int s_iSegCount;
 };

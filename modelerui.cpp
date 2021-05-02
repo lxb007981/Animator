@@ -261,6 +261,16 @@ void ModelerUI::cb_tension(Fl_Slider* o, void* v)
 	((ModelerUI*)(o->user_data()))->cb_tension_i(o, v);
 }
 
+inline void ModelerUI::cb_endDerivative_i(Fl_Slider*, void*)
+{
+	endDerivative(m_psldrEndDerivative->value());
+}
+
+void ModelerUI::cb_endDerivative(Fl_Slider* o, void* v)
+{
+	((ModelerUI*)(o->user_data()))->cb_endDerivative_i(o, v);
+}
+
 void ModelerUI::cb_sliders(Fl_Widget* o, void* v)
 {
 	ModelerUI* pui = (ModelerUI*)o->user_data();
@@ -391,6 +401,22 @@ inline void ModelerUI::cb_wrap_i(Fl_Light_Button*, void*)
 void ModelerUI::cb_wrap(Fl_Light_Button* o, void* v) 
 {
 	((ModelerUI*)(o->user_data()))->cb_wrap_i(o,v);
+}
+
+inline void ModelerUI::cb_enableEndDerivative_i(Fl_Light_Button*, void*)
+{
+	if (m_pbtEndDerivative->value() == 1) {
+		m_pwndGraphWidget->currCurveEnableEndDerivative(true);
+	}
+	else if (m_pbtEndDerivative->value() == 0) {
+		m_pwndGraphWidget->currCurveEnableEndDerivative(false);
+	}
+	m_pwndGraphWidget->redraw();
+}
+
+void ModelerUI::cb_enableEndDerivative(Fl_Light_Button* o, void* v)
+{
+	((ModelerUI*)(o->user_data()))->cb_enableEndDerivative_i(o, v);
 }
 
 inline void ModelerUI::cb_indicatorWnd_i(IndicatorWindow*, void*) 
@@ -631,6 +657,15 @@ void ModelerUI::activeCurvesChanged()
 	else {
 		m_pbtWrap->deactivate();
 	}
+
+	if (m_pwndGraphWidget->currCurveEnableEndDerivative() >= 0) {
+		m_pbtEndDerivative->activate();
+		m_pbtEndDerivative->value(m_pwndGraphWidget->currCurveEnableEndDerivative());
+	}
+	else {
+		m_pbtEndDerivative->deactivate();
+	}
+
 }
 
 void ModelerUI::currTime(float fTime) 
@@ -889,11 +924,24 @@ void ModelerUI::tension(const float fTension)
 	m_pwndGraphWidget->redraw();
 }
 
+int ModelerUI::endDerivative()
+{
+	return m_iEndDerivative;
+}
+
+void ModelerUI::endDerivative(const int iEndDerivative)
+{
+	m_iEndDerivative = iEndDerivative;
+	m_pwndGraphWidget->currCurveEndDerivative(iEndDerivative);
+	m_pwndGraphWidget->redraw();
+}
+
 ModelerUI::ModelerUI() : 
 m_iCurrControlCount(0), 
 m_pcbfValueChangedCallback(NULL),
 m_iFps(30),
 m_fTension(0.5),
+m_iEndDerivative(0),
 m_bAnimating(false),
 m_bSaveMovie(false)
 {
@@ -917,6 +965,8 @@ m_bSaveMovie(false)
 	m_pbtZoomAll->callback((Fl_Callback*)cb_zoomAll);
 	m_pchoCurveType->callback((Fl_Callback*)cb_curveType);
 	m_pbtWrap->callback((Fl_Callback*)cb_wrap);
+	m_pbtEndDerivative->callback((Fl_Callback*)cb_enableEndDerivative);
+
 	m_pbtSetCamKeyFrame->callback((Fl_Callback*)cb_setCamKeyFrame);
 	m_pbtRemoveCamKeyFrame->callback((Fl_Callback*)cb_removeCamKeyFrame);
 	m_pbtRemoveAllCamKeyFrames->callback((Fl_Callback*)cb_removeAllCamKeyFrames);
@@ -932,6 +982,8 @@ m_bSaveMovie(false)
 	m_pbtSimulate->callback((Fl_Callback*)cb_simulate);
 	m_psldrFPS->callback((Fl_Callback*)cb_fps);
 	m_psldrTension->callback((Fl_Callback*)cb_tension);
+	m_psldrEndDerivative->callback((Fl_Callback*)cb_endDerivative);
+
 	m_pwndMainWnd->callback((Fl_Callback*)cb_hide);
 	m_pwndMainWnd->when(FL_HIDE);
 
