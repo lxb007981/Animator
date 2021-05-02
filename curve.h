@@ -46,6 +46,8 @@ public:
 
 	void wrap(bool bWrap);
 	bool wrap() const;
+	void tension(float fTension);
+	float tension() const;
 	void drawEvaluatedCurveSegments(void) const;
 	void drawControlPoints(void) const;
 	void drawControlPoint(int iCtrlPt) const;
@@ -68,6 +70,7 @@ protected:
 	mutable bool m_bDirty;
 
 	float m_fMaxX;
+	float m_fTension;
 	bool m_bWrap;
 	static float s_fCtrlPtXEpsilon;
 };

@@ -251,6 +251,16 @@ void ModelerUI::cb_fps(Fl_Slider* o, void* v)
 	((ModelerUI*)(o->user_data()))->cb_fps_i(o,v);
 }
 
+inline void ModelerUI::cb_tension_i(Fl_Slider*, void*)
+{
+	tension(m_psldrTension->value());
+}
+
+void ModelerUI::cb_tension(Fl_Slider* o, void* v)
+{
+	((ModelerUI*)(o->user_data()))->cb_tension_i(o, v);
+}
+
 void ModelerUI::cb_sliders(Fl_Widget* o, void* v)
 {
 	ModelerUI* pui = (ModelerUI*)o->user_data();
@@ -867,10 +877,23 @@ void ModelerUI::fps(const int iFps)
 	m_iFps = iFps;
 }
 
+float ModelerUI::tension()
+{
+	return m_fTension;
+}
+
+void ModelerUI::tension(const float fTension)
+{
+	m_fTension = fTension;
+	m_pwndGraphWidget->currCurveTension(fTension);
+	m_pwndGraphWidget->redraw();
+}
+
 ModelerUI::ModelerUI() : 
 m_iCurrControlCount(0), 
 m_pcbfValueChangedCallback(NULL),
 m_iFps(30),
+m_fTension(0.5),
 m_bAnimating(false),
 m_bSaveMovie(false)
 {
@@ -908,7 +931,7 @@ m_bSaveMovie(false)
 	m_pbtLoop->callback((Fl_Callback*)cb_loop);
 	m_pbtSimulate->callback((Fl_Callback*)cb_simulate);
 	m_psldrFPS->callback((Fl_Callback*)cb_fps);
-
+	m_psldrTension->callback((Fl_Callback*)cb_tension);
 	m_pwndMainWnd->callback((Fl_Callback*)cb_hide);
 	m_pwndMainWnd->when(FL_HIDE);
 

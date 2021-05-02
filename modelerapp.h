@@ -62,6 +62,8 @@ public:
 	// Return the current fps
 	int GetFps();
 
+	float GetTension();
+
 	// Returns animating flag
 	bool Animating();
 

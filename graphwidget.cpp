@@ -850,6 +850,14 @@ void GraphWidget::currCurveWrap(bool bWrap)
 	}
 }
 
+void GraphWidget::currCurveTension(float fTension)
+{
+	if (m_iCurrCurve >= 0) {
+		m_pcrvvCurves[m_iCurrCurve]->tension(fTension);
+	}
+}
+
+
 void GraphWidget::wrapCurve(int iCurve, bool bWrap)
 {
 	m_pcrvvCurves[iCurve]->wrap(bWrap);

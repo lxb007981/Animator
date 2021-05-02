@@ -84,7 +84,7 @@ ModelerUIWindows::ModelerUIWindows() {
         o->end();
         Fl_Group::current()->resizable(o);
       }
-      { Fl_Group* o = m_pgrpCurveGroup = new Fl_Group(160, 55, 425, 435, "Curves");
+      { Fl_Group* o = m_pgrpCurveGroup = new Fl_Group(160, 55, 425, 475, "Curves");
         o->labelsize(12);
         { Fl_Group* o = new Fl_Group(160, 55, 420, 410);
           { Fl_Box* o = new Fl_Box(160, 55, 40, 20, "Useless Box");
@@ -131,11 +131,22 @@ ModelerUIWindows::ModelerUIWindows() {
           }
           o->end();
         }
+        { Fl_Value_Slider* o = m_psldrTension = new Fl_Value_Slider(220, 510, 100, 20, "Tension");
+            o->type(5);
+            o->labelsize(12);
+            o->minimum(0.1);
+            o->maximum(2.0);
+            o->step(0.1);
+            o->value(0.5);
+            o->user_data((void*)(this));
+            o->align(FL_ALIGN_LEFT);
+        Fl_Group::current()->resizable(o);
+        }
         o->end();
       }
       o->end();
     }
-    { Fl_Group* o = new Fl_Group(5, 510, 580, 190, "Animation Controls");
+    { Fl_Group* o = new Fl_Group(5, 530, 580, 170, "Animation Controls");
       o->labeltype(FL_NO_LABEL);
       { Fl_Group* o = new Fl_Group(95, 550, 490, 150, "Playback");
         o->labeltype(FL_NO_LABEL);

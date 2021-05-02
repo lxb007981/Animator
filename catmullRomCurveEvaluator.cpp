@@ -4,18 +4,25 @@
 void CatmullRomCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 	std::vector<Point>& ptvEvaluatedCurvePts,
 	const float& fAniLength,
-	const bool& bWrap) const
+	const bool& bWrap,
+	const float& tension) const
 {
+	printf("%5f\n", tension);
 	Vec4d v1(1, 2, 3, 4);
 	Mat4d v2(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
 	ptvEvaluatedCurvePts.clear();
-	const int numSamplePoints = 50;
+	constexpr int numSamplePoints = 50;
 	const Mat4d Basis = Mat4d(
 		-1, 3, -3, 1,
-		2, -5, 4, -1,
-		-1, 0, 1, 0,
-		0, 2, 0, 0
-	) / 2.0;
+		3, -6, 3, 0,
+		-3, 3, 0, 0,
+		1, 0, 0, 0
+	) * Mat4d(
+		0,			1,				0,				0,
+		-tension/3, 1,				tension / 3,	0,
+		0,			tension / 3,	1,				-tension / 3,
+		0,			0,				1,				0
+	);
 	std::vector<Point> controlPoints(ptvCtrlPts);
 	if(bWrap){
 		controlPoints.insert(controlPoints.begin(), Point((ptvCtrlPts.end() - 1)->x - fAniLength, (ptvCtrlPts.end() - 1)->y));

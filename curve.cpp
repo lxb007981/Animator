@@ -21,6 +21,7 @@ Curve::Curve() :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_fTension(0.5),
 	m_fMaxX(1.0f)
 {
 	init();
@@ -30,6 +31,7 @@ Curve::Curve(const float fMaxX, const Point& point) :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_fTension(0.5),
 	m_fMaxX(fMaxX)
 {
 	addControlPoint(point);
@@ -39,6 +41,7 @@ Curve::Curve(const float fMaxX, const float fStartYValue) :
 	m_pceEvaluator(NULL),
 	m_bWrap(false),
 	m_bDirty(true),
+	m_fTension(0.5),
 	m_fMaxX(fMaxX)
 {
 	init(fStartYValue);
@@ -110,6 +113,18 @@ bool Curve::wrap() const
 {
 	return m_bWrap;
 }
+
+void Curve::tension(float fTension)
+{
+	m_fTension = fTension;
+	m_bDirty = true;
+}
+
+float Curve::tension() const
+{
+	return m_fTension;
+}
+
 
 float Curve::evaluateCurveAt(const float x) const
 {
@@ -417,7 +432,8 @@ void Curve::reevaluate() const
 			m_pceEvaluator->evaluateCurve(m_ptvCtrlPts, 
 				m_ptvEvaluatedCurvePts, 
 				m_fMaxX, 
-				m_bWrap);
+				m_bWrap,
+				m_fTension);
 
 			std::sort(m_ptvEvaluatedCurvePts.begin(),
 				m_ptvEvaluatedCurvePts.end(),

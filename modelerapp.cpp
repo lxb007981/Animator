@@ -152,6 +152,12 @@ int ModelerApplication::GetFps()
 	return m_ui->fps();
 }
 
+float ModelerApplication::GetTension()
+{
+	return m_ui->tension();
+}
+
+
 bool ModelerApplication::Animating()
 {
 	return m_animating;
