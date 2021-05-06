@@ -29,6 +29,8 @@ Mat4d getModelViewMatrix()
 		m[12], m[13], m[14], m[15]);
 	return matMV.transpose(); // because the matrix GL returns is column major
 }
+
+
 // We are going to override (is that the right word?) the draw()
 // method of ModelerView to draw out SampleModel
 void MujocoPerson::draw()
@@ -51,7 +53,90 @@ void MujocoPerson::draw()
 		//drawBox(10, 0.01f, 10);
 	glPopMatrix();
 
-	// draw the mujoco humanoid
+
+	
+	/* draw mirror */
+	glClear(GL_DEPTH_BUFFER_BIT);
+	glPushAttrib(0xffffffff);
+	glDisable(GL_LIGHTING);
+	/* Create imperfect reflector effect by blending a black
+	   mirror over the reflected scene with alpha of 0.05 */
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glColor4f(0., 0., 0., 0.05);
+	glBegin(GL_QUADS);
+	glVertex3f(1., 0.5, 0.5);
+	glVertex3f(1., -0.5, 0.5);
+	glVertex3f(1., -0.5, -0.5);
+	glVertex3f(1., 0.5, -0.5);
+	glEnd();
+	glPopAttrib();
+
+	glClear(GL_STENCIL_BUFFER_BIT);
+	glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
+	glStencilFunc(GL_ALWAYS, 1, 0xFF);
+	glEnable(GL_STENCIL_TEST);
+	glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+	glBegin(GL_QUADS);
+		glVertex3f(1., 0.5, 0.5);
+		glVertex3f(1., -0.5, 0.5);
+		glVertex3f(1., -0.5, -0.5);
+		glVertex3f(1., 0.5, -0.5);
+	glEnd();
+	glStencilOp(GL_KEEP, GL_KEEP, GL_KEEP);
+	glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE); // Make sure we draw on the backbuffer again.
+	glStencilFunc(GL_EQUAL, 1, 0xFF);
+
+
+
+	glPushMatrix();
+		/* Mirrors lies in XZ plane, so scale by -1.0 in Y axis */
+		glScalef(-1., 1., 1.);
+		/* Mirror is 2.0 units from origin, so translate by 4.0 */
+		glTranslatef(-2., 0., 0.);
+		drawMujoco();
+	glPopMatrix();
+
+	glDisable(GL_STENCIL_TEST);
+
+
+
+
+
+
+	/* Draw the real scene */
+	glPushMatrix();
+	glTranslatef(3., 0., 0.);
+	drawMujoco();
+	glPopMatrix();
+
+
+	
+
+	endDraw();
+}
+
+void MujocoPerson::Lsystem(int depth, float initRadius, float initLen, int spreadAngle)
+{
+	if (depth == 0) {
+		return;
+	}
+	glPushMatrix();
+		drawCylinder(initLen, initRadius, initRadius);
+		glTranslated(0,0,initLen);
+		glPushMatrix();
+			glRotated(-spreadAngle, 0, 1, 0);
+			Lsystem(depth-1,initRadius, initLen, spreadAngle);
+		glPopMatrix();
+		glPushMatrix();
+			glRotated(spreadAngle, 0, 1, 0);
+			Lsystem(depth-1,initRadius, initLen, spreadAngle);
+		glPopMatrix();
+	glPopMatrix();
+}
+
+void MujocoPerson::drawMujoco()
+{
 	setAmbientColor(.1f, .1f, .1f);
 	setDiffuseColor(COLOR_BROWN);
 	glPushMatrix(); // The floor transformation matrix
@@ -255,26 +340,6 @@ void MujocoPerson::draw()
 		drawSphere(lowerLegR * 1.5); // This is supposed to be a feet.
 	glPopMatrix(); // recover the floor transformation matrix
 
-	endDraw();
-}
-
-void MujocoPerson::Lsystem(int depth, float initRadius, float initLen, int spreadAngle)
-{
-	if (depth == 0) {
-		return;
-	}
-	glPushMatrix();
-		drawCylinder(initLen, initRadius, initRadius);
-		glTranslated(0,0,initLen);
-		glPushMatrix();
-			glRotated(-spreadAngle, 0, 1, 0);
-			Lsystem(depth-1,initRadius, initLen, spreadAngle);
-		glPopMatrix();
-		glPushMatrix();
-			glRotated(spreadAngle, 0, 1, 0);
-			Lsystem(depth-1,initRadius, initLen, spreadAngle);
-		glPopMatrix();
-	glPopMatrix();
 }
 
 int main()
