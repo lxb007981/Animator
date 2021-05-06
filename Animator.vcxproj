@@ -267,8 +267,13 @@
     <ClCompile Include="bezierCurveEvaluator.cpp" />
     <ClCompile Include="catmullRomCurveEvaluator.cpp" />
     <ClCompile Include="C2InterpolatingCurveEvaluator.cpp" />
+    <ClCompile Include="SkyBox.cpp" />
+    <ClCompile Include="stb_image.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="SkyBox.h" />
+    <ClInclude Include="stb_image.h" />
     <ClInclude Include="curve.h" />
     <ClInclude Include="curveevaluator.h" />
     <ClInclude Include="bSplineCurveEvaluator.h" />
@@ -302,6 +307,18 @@
     <None Include="cleanskel.pl" />
     <None Include="modeleruiwindows.fl" />
     <None Include="skelrenamer.pl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="modeler.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="bitmap1.bmp" />
+    <Image Include="cliffBack.bmp" />
+    <Image Include="cliffBottom.bmp" />
+    <Image Include="cliffFront.bmp" />
+    <Image Include="cliffLeft.bmp" />
+    <Image Include="cliffRight.bmp" />
+    <Image Include="cliffTop.bmp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
