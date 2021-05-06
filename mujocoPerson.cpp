@@ -341,7 +341,7 @@ void MujocoPerson::drawMujoco()
 		drawSphere(lowerLegR * 1.5); // This is supposed to be a feet.
 	glPopMatrix(); // recover the floor transformation matrix
 }
-void mujocoPerson::skybox(){
+void MujocoPerson::skyBox(){
 	//skyBox
 	glPushMatrix();
 
@@ -411,26 +411,6 @@ void mujocoPerson::skybox(){
 	
 	glPopAttrib();
 	glPopMatrix();
-}
-
-void MujocoPerson::Lsystem(int depth, float initRadius, float initLen, int spreadAngle)
-{
-	if (depth == 0) {
-		return;
-	}
-	glPushMatrix();
-		drawCylinder(initLen, initRadius, initRadius);
-		glTranslated(0,0,initLen);
-		glPushMatrix();
-			glRotated(-spreadAngle, 0, 1, 0);
-			Lsystem(depth-1,initRadius, initLen, spreadAngle);
-		glPopMatrix();
-		glPushMatrix();
-			glRotated(spreadAngle, 0, 1, 0);
-			Lsystem(depth-1,initRadius, initLen, spreadAngle);
-		glPopMatrix();
-	glPopMatrix();
->>>>>>> 33ff3a00204a978477d4f7b82c4d4c1b989089a4
 }
 
 int main()
