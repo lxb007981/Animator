@@ -17,8 +17,9 @@
 #define __PARTICLE_SYSTEM_H__
 
 #include "vec.h"
-
-
+#include <vector>
+#include "particle.h"
+#include "mat.h"
 
 class ParticleSystem {
 
@@ -28,6 +29,7 @@ public:
 
 	/** Constructor **/
 	ParticleSystem();
+	ParticleSystem(int numParticles);
 
 
 	/** Destructor **/
@@ -36,6 +38,8 @@ public:
 	/** Simulation fxns **/
 	// This fxn should render all particles in the system,
 	// at current time t.
+	virtual void drawParticles(float t, Mat4d cameraMatrix);
+
 	virtual void drawParticles(float t);
 
 	// This fxn should save the configuration of all particles
@@ -71,8 +75,8 @@ public:
 	bool isSimulate() { return simulate; }
 	bool isDirty() { return dirty; }
 	void setDirty(bool d) { dirty = d; }
-
-
+	void computeForces(double t);
+	void resetParticles();
 
 protected:
 	
@@ -88,7 +92,12 @@ protected:
 	/** General state variables **/
 	bool simulate;						// flag for simulation mode
 	bool dirty;							// flag for updating ui (don't worry about this)
+	int n;								// num of particles
+	std::vector<Particle> particles;
+	const double deltaT = 1e-2;
+	const double airResistance = 1e-3;
 
+	std::vector<std::vector<Vec3d>> cachedPosition;
 };
 
 

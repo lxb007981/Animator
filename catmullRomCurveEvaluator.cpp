@@ -10,7 +10,6 @@ void CatmullRomCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPt
 	const bool& enableEndDerivative
 ) const
 {
-	printf("%5f\n", tension);
 	Vec4d v1(1, 2, 3, 4);
 	Mat4d v2(1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16);
 	ptvEvaluatedCurvePts.clear();

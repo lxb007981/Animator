@@ -265,7 +265,7 @@ void y_box(float h) {
 
 	glEnd();
 }
-
+/*
 int main()
 {
     ModelerControl controls[NUMCONTROLS ];
@@ -284,8 +284,12 @@ int main()
 	// You should create a ParticleSystem object ps here and then
 	// call ModelerApplication::Instance()->SetParticleSystem(ps)
 	// to hook it up to the animator interface.
+	ParticleSystem* ps = new ParticleSystem();
+		// do some more particle system setup
+	ModelerApplication::Instance()->SetParticleSystem(ps);
 
     ModelerApplication::Instance()->Init(&createRobotArm, controls, NUMCONTROLS);
 
     return ModelerApplication::Instance()->Run();
 }
+*/
