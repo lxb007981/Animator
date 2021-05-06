@@ -111,6 +111,18 @@ void ParticleSystem::computeForcesAndUpdateParticles(float t)
 		p.position += p.velocity * deltaT;
 		p.velocity += p.force / p.mass * deltaT;
 		cachedPosition[frameIndex][i] = p.position;
+		if (p.position[0] > 6 || p.position[3] > 6) {
+			double r1 = static_cast <double> (rand()) / (static_cast <double> (RAND_MAX)) - 0.5;
+			double r2 = static_cast <double> (rand()) / (static_cast <double> (RAND_MAX)) - 0.5;
+			double r3 = 0.5;
+			r1 /= 3.0; r2 /= 3.0;
+			double v1 = static_cast <double> (rand()) / (static_cast <double> (RAND_MAX)) - 0.5;
+			double v2 = static_cast <double> (rand()) / (static_cast <double> (RAND_MAX)) - 0.5;
+			double v3 = static_cast <double> (rand()) / (static_cast <double> (RAND_MAX));
+			v3 /= 2.0;
+			p.position = Vec3d(r1, r2, r3);
+			p.velocity = Vec3d(v1, v2, v3);
+		}
 	}
 	// TODO
 }
@@ -191,7 +203,7 @@ void ParticleSystem::clearBaked()
 void ParticleSystem::computeForces(double t)
 {
 	for (auto& p : particles) {
-		p.force = Vec3d(0.5, 0.0, 0.4); //wind and gravity
+		p.force = Vec3d(1.0, 0.0, 0.8); //wind and gravity
 		p.force -= prod(p.velocity, p.velocity) * airResistance; // air resistance
 	}
 }
