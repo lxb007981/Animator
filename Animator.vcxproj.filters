@@ -120,6 +120,12 @@
     <ClCompile Include="marchingCube.cpp">
       <Filter>Source Files\Model</Filter>
     </ClCompile>
+    <ClCompile Include="SkyBox.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="stb_image.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="curve.h">
@@ -206,6 +212,15 @@
     <ClInclude Include="marchingCube.h">
       <Filter>Header Files\Model.</Filter>
     </ClInclude>
+    <ClInclude Include="SkyBox.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="stb_image.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="resource.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="cleanskel.pl">
@@ -217,5 +232,33 @@
     <None Include="skelrenamer.pl">
       <Filter>Resource Files</Filter>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="modeler.rc">
+      <Filter>Source Files</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="bitmap1.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffBack.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffBottom.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffFront.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffLeft.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffRight.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="cliffTop.bmp">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
 </Project>
