@@ -585,6 +585,23 @@ void ModelerUI::cb_simulate(Fl_Light_Button* o, void* v)
 {
 	((ModelerUI*)(o->user_data()))->cb_simulate_i(o,v);
 }
+inline void ModelerUI::cb_adaptive_i(Fl_Light_Button*, void*)
+{
+	if (m_pbtAdaptive->value() == 1)
+	{
+		m_pwndGraphWidget->currCurveAdaptive(true);
+	}
+	else if (m_pbtAdaptive->value() == 0)
+	{
+		m_pwndGraphWidget->currCurveAdaptive(false);
+	}
+	m_pwndGraphWidget->redraw();
+}
+
+void ModelerUI::cb_adaptive(Fl_Light_Button* o, void* v)
+{
+	((ModelerUI*)(o->user_data()))->cb_adaptive_i(o, v);
+}
 
 void ModelerUI::cb_timed(void *p)
 {
@@ -964,7 +981,9 @@ m_bSaveMovie(false)
 	m_pwndGraphWidget->callback((Fl_Callback*)cb_graphWidget);
 	m_pbtZoomAll->callback((Fl_Callback*)cb_zoomAll);
 	m_pchoCurveType->callback((Fl_Callback*)cb_curveType);
+	
 	m_pbtWrap->callback((Fl_Callback*)cb_wrap);
+	m_pbtAdaptive->callback((Fl_Callback*)cb_adaptive);
 	m_pbtEndDerivative->callback((Fl_Callback*)cb_enableEndDerivative);
 
 	m_pbtSetCamKeyFrame->callback((Fl_Callback*)cb_setCamKeyFrame);

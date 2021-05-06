@@ -1073,7 +1073,27 @@ bool GraphWidget::saveScript(const char* szFileName) const
 
 	return false;
 }
+int GraphWidget::currCurveAdaptive() const
+{
+	if (m_iCurrCurve >= 0) {
+		bool bAdaptive = m_pcrvvCurves[m_iCurrCurve]->adaptive();
+		return bAdaptive ? 1 : 0;
+	}
 
+	return -1;
+}
+
+void GraphWidget::currCurveAdaptive(bool bAdaptive)
+{
+	if (m_iCurrCurve >= 0) {
+		m_pcrvvCurves[m_iCurrCurve]->adaptive(bAdaptive);
+	}
+}
+
+void GraphWidget::adaptiveCurve(int iCurve, bool bAdaptive)
+{
+	m_pcrvvCurves[iCurve]->adaptive(bAdaptive);
+}
 bool GraphWidget::loadScript(const char* szFileName)
 {
 	std::ifstream ifsFile;

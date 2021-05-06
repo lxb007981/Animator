@@ -120,6 +120,8 @@ private:
 	static void cb_curveType(Fl_Choice*, void*);
 	inline void cb_wrap_i(Fl_Light_Button*, void*);
 	static void cb_wrap(Fl_Light_Button*, void*);
+	inline void cb_adaptive_i(Fl_Light_Button*, void*);
+	static void cb_adaptive(Fl_Light_Button*, void*);
 	inline void cb_enableEndDerivative_i(Fl_Light_Button*, void*);
 	static void cb_enableEndDerivative(Fl_Light_Button*, void*);
 	inline void cb_indicatorWnd_i(IndicatorWindow*, void*);
@@ -151,6 +153,7 @@ private:
 	inline void cb_loop_i(Fl_Light_Button*, void*);
 	static void cb_loop(Fl_Light_Button*, void*);
 	static void cb_timed(void *); // timed callback for animation
+	
 };
 
 #endif

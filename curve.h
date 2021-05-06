@@ -45,6 +45,8 @@ public:
 	int segmentCount(void) const;
 
 	void wrap(bool bWrap);
+	void adaptive(bool bAdaptive);
+	bool adaptive() const;
 	bool wrap() const;
 	void enableEndDerivative(bool bEnableEndDerivative);
 	bool enableEndDerivative() const;
@@ -77,6 +79,7 @@ protected:
 	float m_fTension;
 	int m_iEndDerivative;
 	bool m_bWrap;
+	bool m_bAdaptive;
 	bool m_bEnableEndDerivative;
 	static float s_fCtrlPtXEpsilon;
 };

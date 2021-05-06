@@ -97,6 +97,10 @@ public:
 	void activateCurve(int iCurve, bool bActive);
 	void wrapActiveCurves(bool bWrap);
 	void wrapCurve(int iCurve, bool bWrap);
+	void adaptiveActiveCurves(bool bWrap);
+	void currCurveAdaptive(bool bWrap);
+	void adaptiveCurve(int iCurve, bool bWrap);
+	int currCurveAdaptive() const;
 	// -1: invalid, 0: not wrapped, 1: wrapped
 	int currCurveWrap() const;
 	void currCurveWrap(bool bWrap);
