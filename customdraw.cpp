@@ -40,9 +40,12 @@ void drawCappedCylinder(double h, double r1, double r2)
 
 #define textureImageWidth 64
 #define textureImageHeight 64
+#define textureImageWidthLarge 521
+#define textureImageHeightLarge 521
 static GLubyte textureImage[textureImageHeight][textureImageWidth][4];
 static GLuint texName;
-
+static GLubyte textureImageLarge[textureImageHeightLarge][textureImageWidthLarge][4];
+static GLuint texNameLarge;
 void loadTextureImage(char* iname)
 {
     // try to open the image to read
@@ -73,6 +76,41 @@ void loadTextureImage(char* iname)
             textureImage[i][j][1] = temp[1];
             textureImage[i][j][2] = temp[2];
             textureImage[i][j][3] = (GLubyte)255;
+        }
+    }
+    delete[] data;
+}
+
+void loadTextureImageLarge(char* iname)
+{
+    // try to open the image to read
+    unsigned char* data;
+    int				width,
+                    height;
+    int             i, j, c;
+    GLubyte* temp;
+    if ((data = readBMP(iname, width, height)) == NULL)
+    {
+        for (i = 0; i < textureImageHeightLarge; i++) {
+            for (j = 0; j < textureImageWidthLarge; j++) {
+                c = ((((i & 0x8) == 0) ^ ((j & 0x8)) == 0)) * 255;
+                textureImageLarge[i][j][0] = (GLubyte)c;
+                textureImageLarge[i][j][1] = (GLubyte)c;
+                textureImageLarge[i][j][2] = (GLubyte)c;
+                textureImageLarge[i][j][3] = (GLubyte)255;
+            }
+        }
+        return;
+    }
+    for (int i = 0; i < width; ++i)
+    {
+        for (int j = 0; j < height; ++j)
+        {
+            temp = (GLubyte*)(data + 3 * (j * width + i));
+            textureImageLarge[i][j][0] = temp[0];
+            textureImageLarge[i][j][1] = temp[1];
+            textureImageLarge[i][j][2] = temp[2];
+            textureImageLarge[i][j][3] = (GLubyte)255;
         }
     }
     delete[] data;
@@ -135,6 +173,172 @@ void drawTorus(double Radius, double TubeRadius, int numSegSides, int numSeg)
         sinTheta = sinTheta1;
     }
 }
+void drawSkyBox1()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0);
+    glVertex3f(8.0f, -8.0f, -8.0f);
+    glTexCoord2f(1, 0);
+    glVertex3f(-8.0f, -8.0f, -8.0f);
+    glTexCoord2f(1, 1);
+    glVertex3f(-8.0f, 8.0f, -8.0f);
+    glTexCoord2f(0, 1);
+    glVertex3f(8.0f, 8.0f, -8.0f);
+    glEnd();
+
+}
+void drawSkyBox2()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0); glVertex3f(8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 0); glVertex3f(8.0f, -8.0f, -8.0f);
+    glTexCoord2f(1, 1); glVertex3f(8.0f, 8.0f, -8.0f);
+    glTexCoord2f(0, 1); glVertex3f(8.0f, 8.0f, 8.0f);
+    glEnd();
+
+}
+void drawSkyBox3()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0); glVertex3f(-8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 0); glVertex3f(8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 1); glVertex3f(8.0f, 8.0f, 8.0f);
+    glTexCoord2f(0, 1); glVertex3f(-8.0f, 8.0f, 8.0f);
+    glEnd();
+}
+void drawSkyBox4()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0); glVertex3f(-8.0f, -8.0f, -8.0f);
+    glTexCoord2f(1, 0); glVertex3f(-8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 1); glVertex3f(-8.0f, 8.0f, 8.0f);
+    glTexCoord2f(0, 1); glVertex3f(-8.0f, 8.0f, -8.0f);
+    glEnd();
+}
+void drawSkyBox5()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 1); glVertex3f(-8.0f, 8.0f, -8.0f);
+    glTexCoord2f(0, 0); glVertex3f(-8.0f, 8.0f, 8.0f);
+    glTexCoord2f(1, 0); glVertex3f(8.0f, 8.0f, 8.0f);
+    glTexCoord2f(1, 1); glVertex3f(8.0f, 8.0f, -8.0f);
+    glEnd();
+}
+void drawSkyBox6()
+{
+    glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+    glGenTextures(1, &texName);
+    glBindTexture(GL_TEXTURE_2D, texName);
+
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER,
+        GL_NEAREST);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER,
+        GL_NEAREST);
+    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, textureImageWidth,
+        textureImageHeight, 0, GL_RGBA, GL_UNSIGNED_BYTE,
+        textureImage);
+
+    glEnable(GL_TEXTURE_2D);
+    glTexEnvf(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_DECAL);
+    glBindTexture(GL_TEXTURE_2D, texName);
+    glBegin(GL_QUADS);
+    glTexCoord2f(0, 0); glVertex3f(-8.0f, -8.0f, -8.0f);
+    glTexCoord2f(0, 1); glVertex3f(-8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 1); glVertex3f(8.0f, -8.0f, 8.0f);
+    glTexCoord2f(1, 0); glVertex3f(8.0f, -8.0f, -8.0f);
+    glEnd();
+}
+
+
+
+
 void unbindTexture() {
     glDeleteTextures(1, &texName);
 }

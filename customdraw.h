@@ -17,7 +17,15 @@ void positionLightSource(GLdouble xlight, GLdouble ylight, GLdouble zlight, GLdo
 
 void loadTextureImage(char* iname); //call it before drawTorus()
 
+void loadTextureImageLarge(char* iname); //call it before skyBox()
+
 void drawTorus(double Radius = 5, double TubeRadius = 1, int numSegSides = 20, int numSeg = 30);
 
+void drawSkyBox1();
+void drawSkyBox2();
+void drawSkyBox3();
+void drawSkyBox4();
+void drawSkyBox5();
+void drawSkyBox6();
 void unbindTexture();
 #endif

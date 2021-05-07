@@ -40,28 +40,28 @@ void MujocoPerson::draw()
 	// matrix stuff.  Unless you want to fudge directly with the 
 	// projection matrix, don't bother with this ...
 	ModelerView::draw();
+	
 	//Mat4d cameraMatrix = getModelViewMatrix();
+	
 	glClearColor(0.8f, 0.8f, 0.8f, 0.8f);
 	glClear(GL_COLOR_BUFFER_BIT);
-	// put the light source
-	positionLightSource(VAL(XLIGHT), VAL(YLIGHT), VAL(ZLIGHT), VAL(LIGHTINTENSITY));
-
-	// draw the floor
-	setAmbientColor(.1f, .1f, .1f);
-	setDiffuseColor(COLOR_RED);
-	glPushMatrix();
-		glTranslated(-5, -5, -5);
-		//drawBox(10, 0.01f, 10);
-	glPopMatrix();
-
 
 	
-	/* draw mirror */
+
+
+	// put the light source
+	positionLightSource(VAL(XLIGHT), VAL(YLIGHT), VAL(ZLIGHT), VAL(LIGHTINTENSITY));
+	
+
+	skyBox();
+	
+	
+	// draw mirror 
 	glClear(GL_DEPTH_BUFFER_BIT);
 	glPushAttrib(0xffffffff);
 	glDisable(GL_LIGHTING);
-	/* Create imperfect reflector effect by blending a black
-	   mirror over the reflected scene with alpha of 0.05 */
+	// Create imperfect reflector effect by blending a black
+	  // mirror over the reflected scene with alpha of 0.05 
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
 	glColor4f(0., 0., 0., 0.05);
@@ -73,6 +73,7 @@ void MujocoPerson::draw()
 	glEnd();
 	glPopAttrib();
 
+	
 	glClear(GL_STENCIL_BUFFER_BIT);
 	glStencilOp(GL_REPLACE, GL_REPLACE, GL_REPLACE);
 	glStencilFunc(GL_ALWAYS, 1, 0xFF);
@@ -91,9 +92,9 @@ void MujocoPerson::draw()
 
 
 	glPushMatrix();
-		/* Mirrors lies in XZ plane, so scale by -1.0 in Y axis */
+		// Mirrors lies in YZ plane, so scale by -1.0 in X axis 
 		glScalef(-1., 1., 1.);
-		/* Mirror is 2.0 units from origin, so translate by 4.0 */
+		// Mirror is 1.0 units from origin, so translate by 2.0 
 		glTranslatef(-2., 0., 0.);
 		drawMujoco();
 	glPopMatrix();
@@ -105,15 +106,15 @@ void MujocoPerson::draw()
 
 
 
-	/* Draw the real scene */
+	// Draw the real scene 
 	glPushMatrix();
 	glTranslatef(3., 0., 0.);
 	drawMujoco();
 	glPopMatrix();
 
 
-	
 
+	
 	endDraw();
 }
 
@@ -134,6 +135,7 @@ void MujocoPerson::Lsystem(int depth, float initRadius, float initLen, int sprea
 			Lsystem(depth-1,initRadius, initLen, spreadAngle);
 		glPopMatrix();
 	glPopMatrix();
+
 }
 
 void MujocoPerson::drawMujoco()
@@ -340,77 +342,37 @@ void MujocoPerson::drawMujoco()
 		// TODO // CHANGE THIS INTO A FOOT FOR BELL (COMPLEX SHAPE)
 		drawSphere(lowerLegR * 1.5); // This is supposed to be a feet.
 	glPopMatrix(); // recover the floor transformation matrix
+
 }
 void MujocoPerson::skyBox(){
 	//skyBox
+
+
+
 	glPushMatrix();
 
-	glLoadIdentity();
 	glPushAttrib(GL_ENABLE_BIT);
 	glEnable(GL_TEXTURE_2D);
 	glDisable(GL_DEPTH_TEST);
 	glDisable(GL_LIGHTING);
 	glDisable(GL_BLEND);
 
-	SkyBox m_sky;
 
-	m_sky.CreateSkyBox("cliffFront.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0); glVertex3f(0.5f, -0.5f, -0.5f);
-	glTexCoord2f(1, 0); glVertex3f(-0.5f, -0.5f, -0.5f);
-	glTexCoord2f(1, 1); glVertex3f(-0.5f, 0.5f, -0.5f);
-	glTexCoord2f(0, 1); glVertex3f(0.5f, 0.5f, -0.5f);
-	glEnd();
-
-	
-	m_sky.CreateSkyBox("cliffLeft.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0); glVertex3f(0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 0); glVertex3f(0.5f, -0.5f, -0.5f);
-	glTexCoord2f(1, 1); glVertex3f(0.5f, 0.5f, -0.5f);
-	glTexCoord2f(0, 1); glVertex3f(0.5f, 0.5f, 0.5f);
-	glEnd();
-
-	
-	m_sky.CreateSkyBox("cliffBack.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0); glVertex3f(-0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 0); glVertex3f(0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 1); glVertex3f(0.5f, 0.5f, 0.5f);
-	glTexCoord2f(0, 1); glVertex3f(-0.5f, 0.5f, 0.5f);
-
-	glEnd();
-
-	
-	m_sky.CreateSkyBox("cliffRight.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0); glVertex3f(-0.5f, -0.5f, -0.5f);
-	glTexCoord2f(1, 0); glVertex3f(-0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 1); glVertex3f(-0.5f, 0.5f, 0.5f);
-	glTexCoord2f(0, 1); glVertex3f(-0.5f, 0.5f, -0.5f);
-	glEnd();
-
-	
-	m_sky.CreateSkyBox("cliffTop.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 1); glVertex3f(-0.5f, 0.5f, -0.5f);
-	glTexCoord2f(0, 0); glVertex3f(-0.5f, 0.5f, 0.5f);
-	glTexCoord2f(1, 0); glVertex3f(0.5f, 0.5f, 0.5f);
-	glTexCoord2f(1, 1); glVertex3f(0.5f, 0.5f, -0.5f);
-	glEnd();
-
-	
-	m_sky.CreateSkyBox("cliffBottom.bmp");
-	glBegin(GL_QUADS);
-	glTexCoord2f(0, 0); glVertex3f(-0.5f, -0.5f, -0.5f);
-	glTexCoord2f(0, 1); glVertex3f(-0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 1); glVertex3f(0.5f, -0.5f, 0.5f);
-	glTexCoord2f(1, 0); glVertex3f(0.5f, -0.5f, -0.5f);
-	glEnd();
-
-	
+	loadTextureImage("cliffFront.bmp");
+	drawSkyBox1();
+	loadTextureImage("cliffLeft.bmp");
+	drawSkyBox2();
+	loadTextureImage("cliffBack.bmp");
+	drawSkyBox3();
+	loadTextureImage("cliffRight.bmp");
+	drawSkyBox4();
+	loadTextureImage("cliffTop.bmp");
+	drawSkyBox5();
+	loadTextureImage("cliffBottom.bmp");
+	drawSkyBox6();
 	glPopAttrib();
 	glPopMatrix();
+
 }
 
 int main()
