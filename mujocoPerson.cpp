@@ -9,7 +9,6 @@
 #include "modelerglobals.h"
 #include "particleSystem.h"
 #include <cmath>
-#include "SkyBox.h"
 #include "tga.h"
 
 
@@ -54,7 +53,7 @@ void MujocoPerson::draw()
 	
 
 	skyBox();
-	
+	unbindTexture();
 	
 	// draw mirror 
 	glClear(GL_DEPTH_BUFFER_BIT);
