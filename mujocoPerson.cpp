@@ -10,6 +10,7 @@
 #include "particleSystem.h"
 #include <cmath>
 #include "SkyBox.h"
+#include "tga.h"
 
 
 
@@ -42,7 +43,6 @@ void MujocoPerson::draw()
 	ModelerView::draw();
 	
 	//Mat4d cameraMatrix = getModelViewMatrix();
-	
 	glClearColor(0.8f, 0.8f, 0.8f, 0.8f);
 	glClear(GL_COLOR_BUFFER_BIT);
 
@@ -112,9 +112,136 @@ void MujocoPerson::draw()
 	drawMujoco();
 	glPopMatrix();
 
+	glPushMatrix();
+	glEnable(GL_TEXTURE_2D);
+	glEnable(GL_DEPTH_TEST);
+
+	glDepthFunc(GL_LEQUAL);
+	glShadeModel(GL_SMOOTH);
+	tga tex;
+	tex.textureID = 10;
+	LoadTGATEX(&tex, "LightFlare.tga");
+	glGenTextures(1, &tex.textureID);
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); 
+
+	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, tex.width, tex.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, tex.p_w_picpathData);
+	glTranslatef(0.0f, 0.0f, -5.0f);
 
 
-	
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+
+
+	glBegin(GL_QUADS);
+
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
+
+	glEnd();
+
+
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glBegin(GL_QUADS);
+
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f);
+
+	glEnd();
+
+
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glBegin(GL_QUADS);
+
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, 1.0f, 1.0f); 
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
+
+	glEnd();
+
+
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glBegin(GL_QUADS);
+
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, -1.0f, -1.0f);
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+
+	glEnd();
+
+
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glBegin(GL_QUADS);
+
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f); 
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);   
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
+
+	glEnd();
+
+
+
+	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+
+	glBegin(GL_QUADS);
+
+ 
+
+	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
+
+
+	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
+
+
+	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
+  
+
+	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
+
+	glEnd();
+
+	glPopMatrix();
+
 	endDraw();
 }
 

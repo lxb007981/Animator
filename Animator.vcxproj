@@ -268,6 +268,7 @@
     <ClCompile Include="catmullRomCurveEvaluator.cpp" />
     <ClCompile Include="C2InterpolatingCurveEvaluator.cpp" />
     <ClCompile Include="stb_image.cpp" />
+    <ClCompile Include="tga.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="resource.h" />
@@ -300,12 +301,15 @@
     <ClInclude Include="rect.h" />
     <ClInclude Include="rulerwindow.h" />
     <ClInclude Include="mat.h" />
+    <ClInclude Include="tga.h" />
     <ClInclude Include="vec.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="cleanskel.pl" />
     <None Include="modeleruiwindows.fl" />
     <None Include="skelrenamer.pl" />
+    <None Include="tga1.bin" />
+    <None Include="tga2.bin" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="modeler.rc" />

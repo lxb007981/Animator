@@ -123,6 +123,9 @@
     <ClCompile Include="stb_image.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="tga.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="curve.h">
@@ -218,6 +221,9 @@
     <ClInclude Include="resource.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="tga.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="cleanskel.pl">
@@ -227,6 +233,12 @@
       <Filter>Resource Files</Filter>
     </None>
     <None Include="skelrenamer.pl">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="tga1.bin">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="tga2.bin">
       <Filter>Resource Files</Filter>
     </None>
   </ItemGroup>
