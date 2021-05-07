@@ -18,7 +18,7 @@
 float Curve::s_fCtrlPtXEpsilon = 0.0001f;
 
 Curve::Curve() :
-	m_pceEvaluator(NULL),
+	m_pceEvaluator(NULL), m_bAdaptive(false),
 	m_bWrap(false),
 	m_bDirty(true),
 	m_bEnableEndDerivative(false),
@@ -26,12 +26,13 @@ Curve::Curve() :
 	m_fTension(0.5),
 	m_fMaxX(1.0f)
 {
+	
 	init();
 }
 
 Curve::Curve(const float fMaxX, const Point& point) :
 	m_pceEvaluator(NULL),
-	m_bWrap(false),
+	m_bWrap(false), m_bAdaptive(false),
 	m_bDirty(true),
 	m_bEnableEndDerivative(false),
 	m_iEndDerivative(0),
@@ -43,7 +44,7 @@ Curve::Curve(const float fMaxX, const Point& point) :
 
 Curve::Curve(const float fMaxX, const float fStartYValue) :
 	m_pceEvaluator(NULL),
-	m_bWrap(false),
+	m_bWrap(false), m_bAdaptive(false),
 	m_bDirty(true),
 	m_bEnableEndDerivative(false),
 	m_iEndDerivative(0),
@@ -107,6 +108,16 @@ void Curve::fromStream(std::istream& isInputStream)
 	isInputStream >> m_bWrap;
 
 	m_bDirty = true;
+}
+void Curve::adaptive(bool bAdaptive)
+{
+	m_bAdaptive = bAdaptive;
+	m_bDirty = true;
+}
+
+bool Curve::adaptive() const
+{
+	return m_bAdaptive;
 }
 
 void Curve::wrap(bool bWrap)
@@ -463,7 +474,7 @@ void Curve::reevaluate() const
 				m_bWrap,
 				m_fTension,
 				m_iEndDerivative,
-				m_bEnableEndDerivative);
+				m_bEnableEndDerivative, m_bAdaptive);
 
 			std::sort(m_ptvEvaluatedCurvePts.begin(),
 				m_ptvEvaluatedCurvePts.end(),

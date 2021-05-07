@@ -1,10 +1,57 @@
 #include "bezierCurveEvaluator.h"
 #include <assert.h>
 
+
+bool isFlat(const Vec4d& px, const Vec4d& py) {
+
+	Point a[4];
+	for (int i = 0; i < 4; i++) {
+		a[i] = Point(px[i], py[i]);
+
+	}
+	double b = (a[0].distance(a[1]) + a[1].distance(a[2]) + a[2].distance(a[3])) / a[0].distance(a[3]);
+	if (b > 1.1)
+		return false;
+	return true;
+}
+
+Point calculate(Point a, Point b) {
+
+	return  Point((a.x + b.x) / 2, (a.y + b.y) / 2);
+
+}
+void AdaptiveBezier(std::vector<Point>& ptvEvaluatedCurvePts, const Vec4d& px, const Vec4d& py) {
+
+	Point p1[4];
+	for (int i = 0; i < 4; ++i) {
+		p1[i] = Point(px[i], py[i]);
+	}
+	if (isFlat(px, py)) {
+
+		ptvEvaluatedCurvePts.push_back(p1[0]);
+		ptvEvaluatedCurvePts.push_back(p1[3]);
+		return;
+	}
+	Point p2[3];
+	p2[0] = calculate(p1[0], p1[1]);
+	p2[1] = calculate(p1[1], p1[2]);
+	p2[2] = calculate(p1[2], p1[3]);
+
+	Point p3[2];
+	p3[0] = calculate(p2[0], p2[1]);
+	p3[1] = calculate(p2[1], p2[2]);
+
+
+	Point p = calculate(p3[0], p3[1]);
+
+	AdaptiveBezier(ptvEvaluatedCurvePts, Vec4d(p1[0].x, p2[0].x, p3[0].x, p.x), Vec4d(p1[0].y, p2[0].y, p3[0].y, p.y));
+	AdaptiveBezier(ptvEvaluatedCurvePts, Vec4d(p.x, p3[1].x, p2[2].x, p1[3].x), Vec4d(p.y, p3[1].y, p2[2].y, p1[3].y));
+}
+
 void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 	std::vector<Point>& ptvEvaluatedCurvePts,
 	const float& fAniLength,
-	const bool& bWrap,
+	const bool& bWrap, const bool& bAdaptive,
 	const float& tension,
 	const int& endDerivative,
 	const bool& enableEndDerivative
@@ -26,6 +73,8 @@ void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 	double yStart;
 	double x1, x2, y1, y2;
 	bool threeKControlPoints = false;
+
+
 	if (bWrap) {
 		x1 = ptvCtrlPts[0].x; y1 = ptvCtrlPts[0].y;
 		x2 = ptvCtrlPts[1].x; y2 = ptvCtrlPts[1].y;
@@ -67,6 +116,11 @@ void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 			P3.y,
 			P4.y
 		);
+		if (bAdaptive)
+		{
+			AdaptiveBezier(ptvEvaluatedCurvePts, Px, Py);
+		}
+
 		for (size_t sampleIndex = 0; sampleIndex < numSamplePoints; sampleIndex++)
 		{
 			t = sampleIndex / (double)numSamplePoints;
@@ -85,6 +139,8 @@ void BezierCurveEvaluator::evaluateCurve(const std::vector<Point>& ptvCtrlPts,
 			ptvEvaluatedCurvePts.push_back(P4);
 		}
 	}
+
+	//printf("EvaluatePts:%d\n", ptvEvaluatedCurvePts.size());
 	for (; index < CtrlSize; ++index)
 	{
 		if (controlPoints[index].x < fAniLength)
