@@ -81,7 +81,10 @@ public:
     { mLookAt = lookAt; mDirtyTransform = true; }
     inline Vec3f getLookAt() const
     { return mLookAt; }
-    
+    inline Vec3f getPosition()const
+    {
+        return mPosition;
+    }
     //---[ Interactive Adjustment ]------------------------
     // these should be used from a mouse event handling routine that calls
     // the startX method on a mouse down, updateX on mouse move and finally

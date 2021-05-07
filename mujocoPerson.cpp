@@ -10,6 +10,8 @@
 #include "particleSystem.h"
 #include <cmath>
 #include "tga.h"
+#include "camera.h"
+#include"Billboard.h"
 
 
 
@@ -111,7 +113,6 @@ void MujocoPerson::draw()
 	drawMujoco();
 	glPopMatrix();
 
-	glPushMatrix();
 	glEnable(GL_TEXTURE_2D);
 	glEnable(GL_DEPTH_TEST);
 
@@ -123,124 +124,45 @@ void MujocoPerson::draw()
 	glGenTextures(1, &tex.textureID);
 	glBindTexture(GL_TEXTURE_2D, tex.textureID);
 
-	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); 
+	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
 
 	glTexParameterf(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, tex.width, tex.height, 0, GL_RGBA, GL_UNSIGNED_BYTE, tex.p_w_picpathData);
 	glTranslatef(0.0f, 0.0f, -5.0f);
 
 
+	Vec3f wp = { 0.0,0.0,-0.5 };
+
+	glEnable(GL_BLEND);
+	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+	glTexEnvi(GL_TEXTURE_ENV, GL_TEXTURE_ENV_MODE, GL_REPLACE);
+	glEnable(GL_ALPHA_TEST);
+	glAlphaFunc(GL_GREATER, 0);
+
+
+
+	glPushMatrix();
+
+
+
+	
 
 	glBindTexture(GL_TEXTURE_2D, tex.textureID);
 
-
-
-	glBegin(GL_QUADS);
-
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
-
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
-
-	glEnd();
-
-
-
-	glBindTexture(GL_TEXTURE_2D, tex.textureID);
+	BillboardSphericalBegin(m_camera, wp);
 
 	glBegin(GL_QUADS);
-
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f);
-
+	glTexCoord2f(0, 0); glVertex3f(-3.0f, 0.0f, 0.0f);
+	glTexCoord2f(1, 0); glVertex3f(3.0f, 0.0f, 0.0f);
+	glTexCoord2f(1, 1); glVertex3f(3.0f, 6.0f, 0.0f);
+	glTexCoord2f(0, 1); glVertex3f(-3.0f, 6.0f, 0.0f);
 	glEnd();
 
-
-
-	glBindTexture(GL_TEXTURE_2D, tex.textureID);
-
-	glBegin(GL_QUADS);
-
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, 1.0f, 1.0f); 
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, 1.0f, 1.0f);
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);
-
-	glEnd();
-
-
-
-	glBindTexture(GL_TEXTURE_2D, tex.textureID);
-
-	glBegin(GL_QUADS);
-
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
-
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, -1.0f, -1.0f);
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
-
-	glEnd();
-
-
-
-	glBindTexture(GL_TEXTURE_2D, tex.textureID);
-
-	glBegin(GL_QUADS);
-
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(1.0f, -1.0f, -1.0f); 
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(1.0f, 1.0f, -1.0f);   
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(1.0f, 1.0f, 1.0f);
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(1.0f, -1.0f, 1.0f);
-
-	glEnd();
-
-
-
-	glBindTexture(GL_TEXTURE_2D, tex.textureID);
-
-	glBegin(GL_QUADS);
-
- 
-
-	glTexCoord2f(0.0f, 0.0f); glVertex3f(-1.0f, -1.0f, -1.0f);
-
-
-	glTexCoord2f(1.0f, 0.0f); glVertex3f(-1.0f, -1.0f, 1.0f);
-
-
-	glTexCoord2f(1.0f, 1.0f); glVertex3f(-1.0f, 1.0f, 1.0f);
-  
-
-	glTexCoord2f(0.0f, 1.0f); glVertex3f(-1.0f, 1.0f, -1.0f);
-
-	glEnd();
+	
 
 	glPopMatrix();
-
+	glDisable(GL_BLEND);
+	glDisable(GL_ALPHA_TEST);
 	endDraw();
 }
 
